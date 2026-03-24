@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sude'ye Özel ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ffb3c1;
+            --bg-gradient: linear-gradient(135deg, #fff0f3 0%, #ffb3c1 100%);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            color: #333;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Başlık Alanı */
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        /* Zaman Sayacı */
+        .timer-container {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        #timer {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        /* Fotoğraf Galerisi */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 80%;
+            max-width: 1000px;
+            margin-bottom: 50px;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+            transition: transform 0.3s;
+        }
+
+        .photo-card:nth-child(even) { transform: rotate(3deg); }
+
+        .photo-card:hover {
+            transform: scale(1.05) rotate(0deg);
+            z-index: 5;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        /* Mektup Bölümü */
+        .envelope-wrapper {
+            cursor: pointer;
+            margin: 50px 0;
+            perspective: 1000px;
+        }
+
+        .letter-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: 0.3s;
+        }
+
+        .letter-btn:hover { background: #ff758f; }
+
+        #loveLetter {
+            display: none;
+            background: #fff;
+            padding: 30px;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            line-height: 1.6;
+            animation: zoomIn 0.5s ease;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sudemm ❤️</h1>
+        <p>Senı gercekten cok sevıyorum</p>
+    </header>
+
+    <div class="timer-container">
+        <div id="timer">Yükleniyor...</div>
+    </div>
+
+    <div class="gallery">
+        <div class="photo-card"><img src="./IMG-20260309-WA0024.jpg" alt="Sude 1"></div>
+        <div class="photo-card"><img src="./IMG-20260309-WA0015.jpg" alt="Sude 2"></div>
+        <div class="photo-card"><img src="./IMG-20260309-WA0020.jpg" alt="Sude 3"></div>
+        <div class="photo-card"><img src="./IMG-20260309-WA0026.jpg" alt="Sude 4"></div>
+    </div>
+
+    <div class="envelope-wrapper">
+        <button class="letter-btn" onclick="toggleLetter()">Sana Bir Notum Var 💌</button>
+    </div>
+
+    <div id="loveLetter">
+        <h3>Canım Sude,</h3>
+        <p>Bu küçük sayfa sana olan degerımı gostermek ıcın hazırladım. Seninle geçen her gün, her saat benim için çok kıymetli. <br><br>
+        Gözlerindeki ışık hiç sönmesin ilerde güvenını kazanmak dılegıyle. İyi ki varsın!</p>
+    </div>
+
+    <script>
+        // Tanışma tarihi (Yıl, Ay-1, Gün)
+        const startDate = new Date(2026, 4, 16); // Örnek: 15 Haziran 2023
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('timer').innerHTML = 
+                `Tam <b>${days} gün, ${hours} saat, ${minutes} dakika, ${seconds} saniyedir</b> kalbimdesin.`;
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        function toggleLetter() {
+            const letter = document.getElementById('loveLetter');
+            letter.style.display = (letter.style.display === 'block') ? 'none' : 'block';
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
